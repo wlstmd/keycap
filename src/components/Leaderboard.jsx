@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { getScores } from '../data/leaderboard.js';
-import { SUPABASE_READY } from '../data/supabase.js';
 
 const MEDALS = ['🥇', '🥈', '🥉'];
 
@@ -21,9 +20,7 @@ export default function Leaderboard({ refreshKey }) {
     <div className="panel-row">
       <span className="panel-label">글로벌 타임어택 랭킹</span>
 
-      {!SUPABASE_READY ? (
-        <p className="count-status">랭킹 서버가 아직 연결되지 않았어요</p>
-      ) : scores === null ? (
+      {scores === null ? (
         <p className="count-status">불러오는 중...</p>
       ) : scores.length === 0 ? (
         <p className="count-status">아직 기록이 없어요</p>

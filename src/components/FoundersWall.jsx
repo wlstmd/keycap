@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { getFounders } from '../data/founders.js';
-import { SUPABASE_READY } from '../data/supabase.js';
 
 export default function FoundersWall({ refreshKey }) {
   const [founders, setFounders] = useState(null);
@@ -15,7 +14,7 @@ export default function FoundersWall({ refreshKey }) {
     };
   }, [refreshKey]);
 
-  if (!SUPABASE_READY || founders === null || founders.length === 0) return null;
+  if (founders === null || founders.length === 0) return null;
 
   return (
     <div className="panel-row">

@@ -1,6 +1,6 @@
 # 온라인 키캡 토이
 
-스트레스를 풀어주는 귀여운 온라인 키캡 클릭 장난감입니다. React(Vite)와 Supabase를 기반으로 개발하며, 다양한 캐릭터와 스위치음을 통해 가볍게 즐길 수 있는 웹 서비스를 제공합니다.
+스트레스를 풀어주는 귀여운 온라인 키캡 클릭 장난감입니다. React(Vite)와 MySQL을 기반으로 개발하며, 다양한 캐릭터와 스위치음을 통해 가볍게 즐길 수 있는 웹 서비스를 제공합니다.
 
 ## 주요 기능
 
@@ -30,22 +30,24 @@
 
 ## 서포터 시스템
 
-- Supabase의 `redeem_codes` 테이블과 `redeem_code()` Security Definer 함수를 이용한 1회용 후원 코드 검증
+- MySQL의 `redeem_codes` 테이블을 이용한 1회용 후원 코드 검증
 - 코드 등록 시 닉네임이 사이트 내 창립 후원자 명단에 공개
 - 타임어택 랭킹에서 후원자를 👑 아이콘으로 표시
 
 ## 기술 스택
 
 - **Frontend:** React, Vite
-- **Backend / Database:** Supabase
+- **Backend:** Node.js
+- **Database:** MySQL
 - **Image Processing:** Canvas 2D
-- **Database Schema:** `supabase/schema.sql`
+- **Database Schema:** `server/schema.sql`
 
 ## 로컬 실행 방법
 
 ```bash
 npm install
-npm run dev
+npm start    # API 서버, MYSQL_HOST·MYSQL_USER·MYSQL_PASSWORD 환경변수 사용
+npm run dev  # 다른 터미널에서 실행
 ```
 
 실행 후 터미널에 표시되는 로컬 주소로 접속하면 서비스를 테스트할 수 있습니다.
